@@ -28,6 +28,25 @@ def next_refresh(now):
     return (nxt - dt.timedelta(hours=5, minutes=30)).replace(tzinfo=dt.timezone.utc).isoformat()
 
 
+def carry_forecast(stage):
+    """The four T2 forecast files are produced by scripts/forecast_publish.py, not by this refresh. Carry the published set (and the manifest
+    forecast block and file entries) from the live folder into the staging folder so a data refresh never drops them."""
+    names = ["forecast.json", "forecast_holdout.json", "forecast_adjustment.json", "requirement_forecast.json"]
+    live = os.path.join(DATA, "manifest.json")
+    if not os.path.exists(live) or not all(os.path.exists(os.path.join(DATA, n)) for n in names):
+        return
+    old = json.load(open(live))
+    if not old.get("forecast"):
+        return
+    for n in names:
+        shutil.copy(os.path.join(DATA, n), os.path.join(stage, n))
+    mp = os.path.join(stage, "manifest.json")
+    m = json.load(open(mp))
+    m["forecast"] = old["forecast"]
+    m["files"] += [x for x in old["files"] if x["name"] in names]
+    json.dump(m, open(mp, "w"), indent=1)
+
+
 def main():
     now = dt.datetime.utcnow()
     stage = os.path.join(ROOT, ".stage_data")
@@ -78,6 +97,7 @@ def main():
                 "files": files, "forecast": None}
     dump(os.path.join(stage, "manifest.json"), manifest, compact=False)
     shutil.copy(os.path.join(ROOT, "docs", "SCHEMA.md"), os.path.join(stage, "SCHEMA.md"))
+    carry_forecast(stage)
     import validate
     validate.run(stage)
     sizes_scoring = dump(os.path.join(SCORING, "test_case_labels.json.new"), scoring)
