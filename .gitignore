@@ -1,4 +1,5 @@
 raw/
+scoring/test_case_labels.json.new
 .stage_data/
 logs/
 __pycache__/

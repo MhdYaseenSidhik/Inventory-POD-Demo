@@ -9,6 +9,7 @@ import build_core, build_extra, build_more
 DATA = os.path.join(ROOT, "public", "data")
 VERS = os.path.join(ROOT, "data_versions")
 LOG = os.path.join(ROOT, "logs", "refresh.log")
+SCORING = os.path.join(ROOT, "scoring")  # outside public/: never served
 DISCLAIMER = "Simulated data - not connected to any live system. Assumed items marked * are for HZL to confirm."
 SCHEDULE = "Daily 06:00 IST*"
 
@@ -58,10 +59,10 @@ def main():
         sizes[name] = dump(os.path.join(stage, name), obj)
     sizes["consumption_daily.json"] = dump(os.path.join(stage, "consumption_daily.json"), cons)
     out["consumption_daily.json"] = cons
+    # Test-case labels are scoring-only: written OUTSIDE public/ (never served, never in the manifest), after validation passes.
     lab = M["test_case_labels"]
-    sizes["scoring/test_case_labels.json"] = dump(os.path.join(stage, "scoring", "test_case_labels.json"), {
-        "usage": "SCORING ONLY - never a model input or a dashboard filter.", "rows": records(lab, ["material_id", "test_case", "detail"])})
-    out["scoring/test_case_labels.json"] = {"rows": records(lab)}
+    scoring = {"usage": "SCORING ONLY - never a model input, a dashboard filter or a served file.", "asOf": asof, "dataLabel": "SIMULATED",
+               "rows": records(lab, ["material_id", "test_case", "detail"])}
     gen = now.replace(tzinfo=dt.timezone.utc).isoformat()
     files = []
     for name in sorted(sizes):
@@ -79,6 +80,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "docs", "SCHEMA.md"), os.path.join(stage, "SCHEMA.md"))
     import validate
     validate.run(stage)
+    sizes_scoring = dump(os.path.join(SCORING, "test_case_labels.json.new"), scoring)
+    os.replace(os.path.join(SCORING, "test_case_labels.json.new"), os.path.join(SCORING, "test_case_labels.json"))
     # rotate: keep 3 versions, then swap in
     os.makedirs(VERS, exist_ok=True)
     if os.path.isdir(DATA) and os.path.exists(os.path.join(DATA, "manifest.json")):

@@ -4,15 +4,16 @@ Working demo on **simulated** data (Neon `neondb.public` read through Context Fl
 Scope: `HZL_DEMO_01`, `HZL_DEMO_02`, All Plants; material types ZSPR / ZSPN.
 
 ## Layout
-- `scripts/` — `build_data.py` (build + validate + 3-version rotation), `build_core.py`, `build_extra.py`, `build_more.py`, `validate.py`, `lib.py`, `refresh.sh`, `sync_ids.json` (sync/asset ids per file)
+- `scripts/` — `fetch_raw.py` + `raw_sources.json` (re-download `raw/` from Context Flow), `build_data.py` (build + validate + 3-version rotation), `build_core.py`, `build_extra.py`, `build_more.py`, `validate.py`, `lib.py`, `refresh.sh`, `sync_ids.json` (sync/asset ids per file)
 - `public/data/` — published JSON + `SCHEMA.md` + `manifest.json` (schemaVersion 5)
 - `docs/SCHEMA.md` — data contract (copied into `public/data/`)
 - `server/serve.py` — authenticated static server (refuses to start without credentials)
-- `tests/` — pytest suite; `raw/` (git-ignored) holds the Context Flow sync CSVs
+- `tests/` — pytest suite; `raw/` (git-ignored, re-downloaded by `fetch_raw.py`) holds the Context Flow sync CSVs; `scoring/` (repository root, never served) holds the scoring-only test-case labels
 
 ## Commands
 ```
 pip install -r requirements.txt
+python3 scripts/fetch_raw.py   # needs RAW_URI_MASTERS/TRANSACTIONS/CONSUMPTION/KPIS: signed Context Flow download URIs
 python3 scripts/build_data.py --sync-ids scripts/sync_ids.json   # needs raw/*.csv from Context Flow syncs
 python3 scripts/validate.py public/data
 python3 -m pytest -q tests
