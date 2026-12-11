@@ -1,0 +1,127 @@
+{
+ "dims": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "kpis": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "8c0431be-d13d-4553-a07b-b29682d3ba37",
+  "assetId": "6b1c1455aab5ca26541842be"
+ },
+ "inventory_summary": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "materials": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "reorder": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "plan_vs_actual": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "consumption_daily": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "87093707-58d1-45cb-adb4-540b62a75258",
+  "assetId": "6b1c156daab5ca26541842c1"
+ },
+ "warehouse_stock": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "purchase_orders": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "goods_receipts": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "pipeline_open_po": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "purchase_requisitions": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "lead_times": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "shutdowns": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "categories": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "seasonality": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "maintenance": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+  "assetId": "6b1c151faab5ca26541842c0"
+ },
+ "projects": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "rop_history": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "budgets": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "initiatives": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "insurance_spares": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "obsolete_since": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "test_case_labels": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ },
+ "default": {
+  "integrationId": "6b098812984d26076b4cfd84",
+  "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+  "assetId": "6b1c14e2aab5ca26541842bf"
+ }
+}

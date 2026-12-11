@@ -1,0 +1,45 @@
+# Data contract — schemaVersion 5
+
+All data in `public/data/` is **SIMULATED** (Neon `neondb.public`, read through Context Flow). Items marked `*` are assumed — HZL to confirm.
+Scope: plants `HZL_DEMO_01`, `HZL_DEMO_02` and `ALL_PLANTS`; material types `ZSPR`, `ZSPN`.
+Conventions: numbers are JSON numbers; dates `YYYY-MM-DD`; months `YYYY-MM`; unknown = `null` or the text `"Not available"` with a `reason`.
+Quantity comes first, INR second. Every quantity row carries `uom` (base unit of the material group: EA, SET, L). **Never sum quantities across UoM.**
+Fiscal year runs Apr–Mar (`FY2024-25`); halves are H1 = Apr–Sep and H2 = Oct–Mar.
+Real plants only in every file except `kpis.json`, which also carries `ALL_PLANTS`. `ALL_PLANTS` = plant sum; ratios are recomputed from totals; the check runs on every build and the build stops if it is off.
+Idle-day bands: ACTIVE 0–90, SLOW_MOVING 91–180, NON_MOVING 181–365, OBSOLETE >365 days since last consumption. OVERSTOCK = available > 1.5 × max stock; `excessQty` = available − max, for overstock items only. Where the source flag and the rule differ, the rule wins and the mismatch is listed in `manifest.checks.rules_vs_flags_mismatches`.
+
+## manifest.json
+`{schemaVersion: 5, generatedAt, asOf, kpisThrough, dataLabel: "SIMULATED", disclaimer, source, backcastIncluded, materialScope, plants, refresh: {schedule, lastRefresh, nextRefresh, note}, versionsKept: 3, checks, labels, security, files: [{name, rows, bytes, generatedAt, source: {integrationId, syncId, assetId}}], forecast: null}`.
+`asOf` is a data date (inventory classification date), never the run date. `forecast` stays null until the forecast ticket.
+
+## Core files
+- **dims.json** `{plants:[{plantId,name,type,region}], allPlantsId, materialGroups:[{code,name,uom,proposedCategory}], materialTypes, criticality:[{code,name,servicePct}], movementClasses, idleDayBands, inventoryStatuses, warehouses:[{warehouseId,plantId,code}], prTypes, fiscalYear}`
+- **kpis.json** `{catalog:[{code,label,uom,direction,definition,mixedUom}], rows:[{month,plantId,kpiCode,value,scenario}], note}` (includes `ALL_PLANTS`).
+- **inventory_summary.json** `{asOf, rows:[{plantId,uom,materialGroup,materialType,criticality,movementClass,inventoryStatus,abcClass,materials,availableQty,valueInr,excessQty,excessValueInr}]}`
+- **materials.json** `{asOf, rows:[{materialId,plantId,description,uom,materialGroup,materialType,criticality,abcClass,xyzClass,movementClass,inventoryStatus,availableQty,valueInr,daysOnHand,daysSinceLastConsumption,safetyStockQty,reorderPointQty,maxStockQty,trailing12mDemandQty,excessQty,excessValueInr,leadTimeDays,insuranceSpare,obsoleteSince}]}` — one row per material × plant (storage locations summed).
+- **reorder.json** `{asOf, rows:[{recommendationId,materialId,plantId,uom,materialGroup,materialType,criticality,priority,recommendedPrDate,recommendedQty,estimatedValueInr,availableQty,openPrQty,openPoQty,safetyStockQty,reorderPointQty,maxStockQty,minOrderQty,orderMultiple,reason,shutdownId}]}`
+- **plan_vs_actual.json** `{note, rows:[{month,fiscalYear,half,plantId,materialGroup,materialType,shutdownDriven,planValueInr,actualPoValueInr,actualGrValueInr,varianceInr,variancePct}]}` — variance = plan − PO; positive = under plan*.
+- **consumption_daily.json** `{from,to,fields:["plantId","materialId","uom","date","netConsumption"],note,rows:[[plantId,materialId,uom,date,netConsumption]]}` — net = issues 261 − reversals 262, daily, 0 where none, dense calendar per series. Rows are positional arrays to keep the file small.
+
+## Additional files
+- **warehouse_stock.json** stock per warehouse (storage location): `{warehouseId,plantId,materialId,uom,materialGroup,materialType,availableQty,valueInr,daysOnHand}`
+- **lead_times.json** `rows:[{materialId,plantId,supplierId,orders,meanDays,stdDays,minDays,maxDays,meanPromisedDays,plannedDeliveryDays}]` (actual = PO date to first GR) and `suppliers`.
+- **purchase_requisitions.json** `{prNumber,prItem,prType,materialId,plantId,uom,materialType,requestDate,approvalDate,requiredDate,requestedQty,approvedQty,priority,status,shutdownId,shutdownFlag,stockPlusOnOrderQty,reorderPointAtRequest}`
+- **purchase_orders.json** `{poNumber,poItem,prNumber,supplierId,materialId,plantId,uom,materialType,prType,poDate,promisedDate,status,expedited,orderedQty,receivedQty,openQty,unitPriceInr,orderValueInr}`
+- **goods_receipts.json** `{grNumber,poNumber,poItem,materialId,plantId,uom,postingDate,receivedQty,rejectedQty,status}`
+- **pipeline_open_po.json** open and delayed POs with `promisedDate`, `openQty`, `openValueInr`, `overdue`, `daysOverdue`.
+- **shutdowns.json** shutdown events 2022–26 `{shutdownId,plantId,startDate,endDate,days,status}` plus `prTypes` (shutdown flag per PR type; descriptions proposed*).
+- **categories.json** proposed* business category per material group.
+- **seasonality.json** `{plantId,materialGroup,month,seasonFactor,trendFactor,expectedLevelFactor,isForecastPeriod}`
+- **maintenance.json** `{orders, lines, equipment}`: maintenance orders, requirement lines per material, equipment with criticality.
+- **projects.json** project requirements (kept separate from consumption forecasts).
+- **rop_history.json** reorder-point change history.
+- **budgets.json** budget vs actual for consumption and PR (INR, by plant × group × type; warehouse and material: Not available — source has no such grain).
+- **initiatives.json** HZL-led initiatives and their inventory effect.
+- **insurance_spares.json** insurance spares with stock vs safety stock per plant.
+- **obsolete_since.json** obsolete-since per material; `"Not available"` + reason where the source has none.
+- **scoring/test_case_labels.json** injected test cases — **scoring only**, never a model input or dashboard filter.
+
+## Refresh and safety
+Refresh is planned daily 06:00 IST*; `manifest.refresh` carries last and next. `scripts/build_data.py` builds into a staging folder, validates, keeps the last 3 versions in `data_versions/`, then swaps. On any failure the last good version stays in place and the failure is logged to `logs/refresh.log`.
+Files contain no credentials, personal data or SQL. They are served only behind server authentication (`server/serve.py`); otherwise they are **not public**.
