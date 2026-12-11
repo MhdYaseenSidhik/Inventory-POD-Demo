@@ -51,6 +51,32 @@ def run(d):
         if base == "consumption_daily":
             if any(r[0] == "ALL_PLANTS" for r in rows): errs.append("consumption has ALL_PLANTS")
             if any(len(r) != 5 or not r[2] for r in rows): errs.append("consumption row without uom")
+    # scoring-only labels must never sit under the served directory or in the manifest
+    for root, _, fs in os.walk(d):
+        for fn in fs:
+            if "test_case_labels" in fn or os.path.basename(root) == "scoring":
+                errs.append(f"scoring-only file under served data dir: {os.path.join(root, fn)}")
+    if any("test_case" in f["name"] for f in man["files"]): errs.append("manifest lists a scoring file")
+    # materials: stock lines vs "No stock" rows
+    mp = os.path.join(d, "materials.json")
+    if os.path.exists(mp):
+        mrows = json.load(open(mp))["rows"]
+        ns = [r for r in mrows if not r.get("stockLine", True)]
+        for r in ns:
+            if r.get("inventoryStatus") != "No stock" or r.get("plantId") is not None or any(r.get(k) is not None for k in ("availableQty", "valueInr")):
+                errs.append(f"No-stock row {r.get('materialId')} carries stock figures or a plant")
+        want = man.get("checks", {}).get("no_stock_materials", {}).get("count")
+        if want is not None and want != len(ns): errs.append(f"no-stock rows {len(ns)} != checks {want}")
+        sp = os.path.join(d, "inventory_summary.json")
+        if os.path.exists(sp):
+            sm = sum(r["materials"] for r in json.load(open(sp))["rows"])
+            if sm != len(mrows) - len(ns): errs.append(f"inventory_summary materials {sm} != stock lines {len(mrows) - len(ns)}")
+    # obsolete_since: only obsolete materials or ones with a date
+    op = os.path.join(d, "obsolete_since.json")
+    if os.path.exists(op):
+        for r in json.load(open(op))["rows"]:
+            if not (r["sourceClass"] == "OBSOLETE" or r["obsoleteSince"] != "Not available" or "idle-day rule (>365 days)" in r.get("basis", [])):
+                errs.append(f"obsolete_since lists non-obsolete material {r['materialId']}")
     if not man.get("dataLabel") == "SIMULATED": errs.append("manifest not labelled simulated")
     if not man["refresh"].get("lastRefresh") or not man["refresh"].get("nextRefresh"): errs.append("manifest refresh times missing")
     if not man["checks"].get("all_plants_reconciliation", {}).get("ok"): errs.append("ALL_PLANTS check not ok")

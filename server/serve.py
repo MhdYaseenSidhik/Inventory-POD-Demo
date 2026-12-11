@@ -3,7 +3,11 @@ Env: DASH_USER, DASH_PASSWORD (required), PORT (default 8080). Stdlib only."""
 import base64, hmac, os, sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Built dashboard (npm run build -> dist/) when present, else the data folder alone. /data/ always comes from public/data (last good version).
+DIST = os.path.join(BASE, "dist")
+ROOT = DIST if os.path.isdir(DIST) else os.path.join(BASE, "public")
+DATA = os.path.join(BASE, "public", "data")
 
 
 def check(header, user, pw):
@@ -20,6 +24,15 @@ def make_handler(user, pw):
     class H(SimpleHTTPRequestHandler):
         def __init__(self, *a, **k):
             super().__init__(*a, directory=ROOT, **k)
+
+        def translate_path(self, path):
+            clean = path.split("?", 1)[0].split("#", 1)[0]
+            if clean.startswith("/data/"):
+                rel = os.path.normpath(clean[len("/data/"):]).lstrip("/\\")
+                if rel.startswith(".."):
+                    return os.path.join(DATA, "manifest.json")
+                return os.path.join(DATA, rel)
+            return super().translate_path(path)
 
         def do_GET(self):
             if self.path == "/health":

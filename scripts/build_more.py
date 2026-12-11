@@ -102,10 +102,21 @@ def write_more(M, T, out, mat, asof):
     out["insurance_spares.json"] = {"asOf": asof, "rows": [{"materialId": r.material_id, "description": r.material_description, "criticality": r.criticality,
         "uom": muom[r.material_id], "plants": [{"plantId": m.plantId, "availableQty": m.availableQty, "safetyStockQty": m.safetyStockQty, "belowSafetyStock": m.availableQty < m.safetyStockQty}
         for m in mat[mat.materialId == r.material_id].itertuples()]} for r in ins.itertuples()]}
-    ob = dm[(dm.nm_sm_class == "OBSOLETE") | (dm.obsolete_since_date != "")]
-    out["obsolete_since.json"] = {"asOf": asof, "rows": [{"materialId": r.material_id, "description": r.material_description, "uom": muom[r.material_id],
-        "obsoleteSince": nn(r.obsolete_since_date) or "Not available", "reason": None if nn(r.obsolete_since_date) else "Not available: source holds no obsolete-since date for this material (no stock row either).",
-        "lastConsumptionDate": nn(r.last_consumption_date), "sourceClass": r.nm_sm_class} for r in ob.itertuples()]}
+    # obsolete_since: only obsolete materials (idle-day rule on stock rows, or source obsolete flag) and materials that carry an obsolete-since date
+    rule_obs = set(mat[mat.movementClass == "OBSOLETE"].materialId)
+    has_date = dm.obsolete_since_date.map(lambda v: nn(v) is not None)
+    ob = dm[dm.material_id.isin(rule_obs) | (dm.nm_sm_class == "OBSOLETE") | has_date]
+    def basis(r):
+        b = []
+        if r.material_id in rule_obs: b.append("idle-day rule (>365 days)")
+        if r.nm_sm_class == "OBSOLETE": b.append("source obsolete flag")
+        if nn(r.obsolete_since_date): b.append("obsolete-since date")
+        return b
+    out["obsolete_since.json"] = {"asOf": asof, "note": "Only obsolete materials and materials with an obsolete-since date. Obsolete-since is \"Not available\" where the source has no date.",
+        "rows": [{"materialId": r.material_id, "description": r.material_description, "uom": muom[r.material_id],
+        "obsoleteSince": nn(r.obsolete_since_date) or "Not available",
+        "reason": None if nn(r.obsolete_since_date) else "Not available: source holds no obsolete-since date for this material" + (" and it has no stock row" if r.material_id not in set(mat.materialId) else "") + ".",
+        "lastConsumptionDate": nn(r.last_consumption_date), "sourceClass": r.nm_sm_class, "basis": basis(r)} for r in ob.itertuples()]}
     # test labels: scoring only, NOT exposed as model input; counts only here
     lab = M["test_case_labels"]
-    return {"test_case_labels_rows": int(len(lab)), "labels_scoring_only": True}
+    return {"test_case_labels_rows": int(len(lab)), "labels_scoring_only": True, "location": "scoring/test_case_labels.json (repository root, outside public/, never served)"}

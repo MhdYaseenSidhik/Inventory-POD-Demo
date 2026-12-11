@@ -1,7 +1,9 @@
 raw/
+scoring/test_case_labels.json.new
 .stage_data/
 logs/
 __pycache__/
 node_modules/
 .env
 data_versions/
+dist/

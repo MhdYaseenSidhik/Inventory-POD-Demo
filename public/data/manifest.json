@@ -1,6 +1,6 @@
 {
  "schemaVersion": 5,
- "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+ "generatedAt": "2026-12-11T16:01:16.470483+00:00",
  "asOf": "2025-12-31",
  "kpisThrough": "2025-12",
  "dataLabel": "SIMULATED",
@@ -18,7 +18,7 @@
  ],
  "refresh": {
   "schedule": "Daily 06:00 IST*",
-  "lastRefresh": "2026-12-11T15:44:16.271214+00:00",
+  "lastRefresh": "2026-12-11T16:01:16.470483+00:00",
   "nextRefresh": "2026-12-12T00:30:00+00:00",
   "note": "Schedule is assumed* (HZL to confirm). Not scheduled by this repo until the deploy target runs scripts/refresh.sh."
  },
@@ -41,6 +41,24 @@
    "movement_class": [],
    "overstock": []
   },
+  "no_stock_materials": {
+   "count": 5,
+   "materialIds": [
+    "HZL1900001",
+    "HZL1900002",
+    "HZL1900003",
+    "HZL1900004",
+    "HZL1900005"
+   ],
+   "sourceClassFlag": {
+    "HZL1900001": "ACTIVE",
+    "HZL1900002": "SM",
+    "HZL1900003": "OBSOLETE",
+    "HZL1900004": "ACTIVE",
+    "HZL1900005": "ACTIVE"
+   },
+   "note": "Source movement-class flag shown for information only; with no consumption or stock the idle-day rule cannot be applied."
+  },
   "consumption_daily": {
    "from": "2022-01-01",
    "to": "2025-12-31",
@@ -59,7 +77,8 @@
  },
  "labels": {
   "test_case_labels_rows": 46,
-  "labels_scoring_only": true
+  "labels_scoring_only": true,
+  "location": "scoring/test_case_labels.json (repository root, outside public/, never served)"
  },
  "security": "Pages and data are served only behind server authentication (server/serve.py); without credentials the server refuses to start. Not public.",
  "files": [
@@ -67,7 +86,7 @@
    "name": "budgets.json",
    "rows": 1112,
    "bytes": 269150,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -78,7 +97,7 @@
    "name": "categories.json",
    "rows": 12,
    "bytes": 1531,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -89,7 +108,7 @@
    "name": "consumption_daily.json",
    "rows": 146100,
    "bytes": 7658753,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "87093707-58d1-45cb-adb4-540b62a75258",
@@ -100,7 +119,7 @@
    "name": "dims.json",
    "rows": 2,
    "bytes": 3478,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -111,7 +130,7 @@
    "name": "goods_receipts.json",
    "rows": 2307,
    "bytes": 495374,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -122,7 +141,7 @@
    "name": "initiatives.json",
    "rows": 6,
    "bytes": 1234,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -133,7 +152,7 @@
    "name": "insurance_spares.json",
    "rows": 3,
    "bytes": 981,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -144,7 +163,7 @@
    "name": "inventory_summary.json",
    "rows": 96,
    "bytes": 27274,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -155,7 +174,7 @@
    "name": "kpis.json",
    "rows": 3138,
    "bytes": 404387,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "8c0431be-d13d-4553-a07b-b29682d3ba37",
@@ -166,7 +185,7 @@
    "name": "lead_times.json",
    "rows": 842,
    "bytes": 173648,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -177,7 +196,7 @@
    "name": "maintenance.json",
    "rows": 1436,
    "bytes": 556100,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -186,9 +205,9 @@
   },
   {
    "name": "materials.json",
-   "rows": 100,
-   "bytes": 57493,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "rows": 105,
+   "bytes": 64236,
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -197,9 +216,9 @@
   },
   {
    "name": "obsolete_since.json",
-   "rows": 55,
-   "bytes": 14706,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "rows": 6,
+   "bytes": 1826,
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -210,7 +229,7 @@
    "name": "pipeline_open_po.json",
    "rows": 58,
    "bytes": 13646,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -221,7 +240,7 @@
    "name": "plan_vs_actual.json",
    "rows": 1351,
    "bytes": 383799,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -232,7 +251,7 @@
    "name": "projects.json",
    "rows": 24,
    "bytes": 4145,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -243,7 +262,7 @@
    "name": "purchase_orders.json",
    "rows": 2232,
    "bytes": 858184,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -254,7 +273,7 @@
    "name": "purchase_requisitions.json",
    "rows": 2292,
    "bytes": 941351,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -265,7 +284,7 @@
    "name": "reorder.json",
    "rows": 58,
    "bytes": 38405,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -276,18 +295,7 @@
    "name": "rop_history.json",
    "rows": 131,
    "bytes": 31753,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
-   "source": {
-    "integrationId": "6b098812984d26076b4cfd84",
-    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
-    "assetId": "6b1c14e2aab5ca26541842bf"
-   }
-  },
-  {
-   "name": "scoring/test_case_labels.json",
-   "rows": 46,
-   "bytes": 5537,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -298,7 +306,7 @@
    "name": "seasonality.json",
    "rows": 1440,
    "bytes": 247510,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -309,7 +317,7 @@
    "name": "shutdowns.json",
    "rows": 20,
    "bytes": 3184,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -320,13 +328,434 @@
    "name": "warehouse_stock.json",
    "rows": 100,
    "bytes": 21786,
-   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "generatedAt": "2026-12-11T16:01:16.470483+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
     "assetId": "6b1c14e2aab5ca26541842bf"
    }
+  },
+  {
+   "name": "forecast.json",
+   "rows": 29930,
+   "bytes": 9443860,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "forecast_holdout.json",
+   "rows": 29930,
+   "bytes": 10583285,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "forecast_adjustment.json",
+   "rows": 1230,
+   "bytes": 432386,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "requirement_forecast.json",
+   "rows": 100,
+   "bytes": 143700,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "inventory_forecast.json",
+   "rows": 100,
+   "bytes": 70087,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "stock_flags.json",
+   "rows": 36,
+   "bytes": 16214,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "idle_value.json",
+   "rows": 12,
+   "bytes": 3124,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "pr_recommendations.json",
+   "rows": 62,
+   "bytes": 43369,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "mrp_eligibility.json",
+   "rows": 100,
+   "bytes": 28407,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "rop_review.json",
+   "rows": 100,
+   "bytes": 56546,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "opportunity.json",
+   "rows": 38,
+   "bytes": 10790,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "future_slow_moving.json",
+   "rows": 72,
+   "bytes": 97368,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "criticality_score.json",
+   "rows": 100,
+   "bytes": 60631,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "alerts.json",
+   "rows": 159,
+   "bytes": 62248,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "duplicates.json",
+   "rows": 8,
+   "bytes": 3898,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "savings.json",
+   "rows": 100,
+   "bytes": 62571,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
   }
  ],
- "forecast": null
+ "forecast": {
+  "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+  "experimentCreatedAt": "2026-12-11T16:08:28.277Z",
+  "problemType": "time_series",
+  "granularity": "day",
+  "predictionLength": 365,
+  "seriesCount": 82,
+  "preset": "fast",
+  "engine": "onprem",
+  "knownCovariateColumns": [
+   "shutdown_day",
+   "planned_maintenance_qty",
+   "season_index"
+  ],
+  "covariateColumns": [
+   "material_type",
+   "shutdown_day",
+   "planned_maintenance_qty",
+   "season_index"
+  ],
+  "targetTransform": "log1p",
+  "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+  "bestModel": "WeightedEnsemble",
+  "metric": {
+   "name": "RMSE",
+   "value": 514.270058
+  },
+  "backtestError": {
+   "mae": 134.544,
+   "wape": 0.4286,
+   "totalsWape": {
+    "90": 0.2778,
+    "180": 0.2984,
+    "365": 0.3752
+   }
+  },
+  "verdict": null,
+  "verdictReasons": [
+   "generalization.verdict was not captured: the get_experiment response exceeded the tool output limit and was truncated before that block"
+  ],
+  "forecastAssetId": "6b1c20eed15d95afbf8a78b5",
+  "forecastFrom": "2026-01-01",
+  "forecastTo": "2026-12-31",
+  "methodByXyz": {
+   "X": "model",
+   "Y": "model",
+   "Z": "model"
+  },
+  "intervalCoverage": {
+   "before": 0.9608085532910123,
+   "afterOutOfSample": 0.7706917233106757
+  },
+  "checks": {
+   "train_rows": 119802,
+   "series": 82,
+   "days": 1461,
+   "duplicate_series_days": 0,
+   "rows_equal_series_x_days": true,
+   "train_vs_consumption_daily_max_abs_monthly_diff": 0.0,
+   "monthly_totals_match": true,
+   "holdout_rows": 29930,
+   "forecast_rows": 29930,
+   "forecast_series": 82,
+   "forecast_first_day": "2026-01-01",
+   "forecast_last_day": "2026-12-31",
+   "forecast_duplicate_series_days": 0,
+   "forecast_days_per_series": 365,
+   "requirement_rows": 100,
+   "correction_rows_backtest": 246
+  },
+  "dataLabel": "SIMULATED"
+ },
+ "insights": {
+  "ticket": "S-4",
+  "slice": "A+B",
+  "items": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "files": [
+   "alerts.json",
+   "criticality_score.json",
+   "duplicates.json",
+   "future_slow_moving.json",
+   "idle_value.json",
+   "inventory_forecast.json",
+   "mrp_eligibility.json",
+   "opportunity.json",
+   "pr_recommendations.json",
+   "rop_review.json",
+   "savings.json",
+   "stock_flags.json"
+  ]
+ }
 }
