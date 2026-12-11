@@ -402,6 +402,256 @@
     "futureAssetId": "6b1c1ffaaab5ca26541842c3",
     "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
    }
+  },
+  {
+   "name": "inventory_forecast.json",
+   "rows": 100,
+   "bytes": 70087,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "stock_flags.json",
+   "rows": 36,
+   "bytes": 16214,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "idle_value.json",
+   "rows": 12,
+   "bytes": 3124,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "pr_recommendations.json",
+   "rows": 62,
+   "bytes": 43369,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "mrp_eligibility.json",
+   "rows": 100,
+   "bytes": 28407,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "rop_review.json",
+   "rows": 100,
+   "bytes": 56546,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "opportunity.json",
+   "rows": 38,
+   "bytes": 10790,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "future_slow_moving.json",
+   "rows": 72,
+   "bytes": 97368,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "criticality_score.json",
+   "rows": 100,
+   "bytes": 60631,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "alerts.json",
+   "rows": 159,
+   "bytes": 62248,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "duplicates.json",
+   "rows": 8,
+   "bytes": 3898,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
+  },
+  {
+   "name": "savings.json",
+   "rows": 100,
+   "bytes": 62571,
+   "generatedAt": "2026-12-11T17:14:54.362514+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "consumption_daily",
+     "inventory_forecast",
+     "purchase_requisitions",
+     "pipeline_open_po",
+     "maintenance"
+    ]
+   }
   }
  ],
  "forecast": {
@@ -475,5 +725,37 @@
    "correction_rows_backtest": 246
   },
   "dataLabel": "SIMULATED"
+ },
+ "insights": {
+  "ticket": "S-4",
+  "slice": "A+B",
+  "items": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "files": [
+   "alerts.json",
+   "criticality_score.json",
+   "duplicates.json",
+   "future_slow_moving.json",
+   "idle_value.json",
+   "inventory_forecast.json",
+   "mrp_eligibility.json",
+   "opportunity.json",
+   "pr_recommendations.json",
+   "rop_review.json",
+   "savings.json",
+   "stock_flags.json"
+  ]
  }
 }
