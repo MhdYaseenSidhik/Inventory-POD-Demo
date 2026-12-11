@@ -334,7 +334,146 @@
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
     "assetId": "6b1c14e2aab5ca26541842bf"
    }
+  },
+  {
+   "name": "forecast.json",
+   "rows": 29930,
+   "bytes": 9443860,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "forecast_holdout.json",
+   "rows": 29930,
+   "bytes": 10583285,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "forecast_adjustment.json",
+   "rows": 1230,
+   "bytes": 432386,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
+  },
+  {
+   "name": "requirement_forecast.json",
+   "rows": 100,
+   "bytes": 143700,
+   "generatedAt": "2026-12-11T16:58:46.812533+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "syncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "assetId": "6b1c1fdaaab5ca26541842c2",
+    "trainAssetId": "6b1c1fdaaab5ca26541842c2",
+    "trainSyncId": "f8a9d43c-c3b8-42c2-bb6d-fa34fbba2e20",
+    "futureSyncId": "99c12fe2-fdfd-411f-8b11-674f3c40aaee",
+    "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+    "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
+   }
   }
  ],
- "forecast": null
+ "forecast": {
+  "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+  "experimentCreatedAt": "2026-12-11T16:08:28.277Z",
+  "problemType": "time_series",
+  "granularity": "day",
+  "predictionLength": 365,
+  "seriesCount": 82,
+  "preset": "fast",
+  "engine": "onprem",
+  "knownCovariateColumns": [
+   "shutdown_day",
+   "planned_maintenance_qty",
+   "season_index"
+  ],
+  "covariateColumns": [
+   "material_type",
+   "shutdown_day",
+   "planned_maintenance_qty",
+   "season_index"
+  ],
+  "targetTransform": "log1p",
+  "futureAssetId": "6b1c1ffaaab5ca26541842c3",
+  "bestModel": "WeightedEnsemble",
+  "metric": {
+   "name": "RMSE",
+   "value": 514.270058
+  },
+  "backtestError": {
+   "mae": 134.544,
+   "wape": 0.4286,
+   "totalsWape": {
+    "90": 0.2778,
+    "180": 0.2984,
+    "365": 0.3752
+   }
+  },
+  "verdict": null,
+  "verdictReasons": [
+   "generalization.verdict was not captured: the get_experiment response exceeded the tool output limit and was truncated before that block"
+  ],
+  "forecastAssetId": "6b1c20eed15d95afbf8a78b5",
+  "forecastFrom": "2026-01-01",
+  "forecastTo": "2026-12-31",
+  "methodByXyz": {
+   "X": "model",
+   "Y": "model",
+   "Z": "model"
+  },
+  "intervalCoverage": {
+   "before": 0.9608085532910123,
+   "afterOutOfSample": 0.7706917233106757
+  },
+  "checks": {
+   "train_rows": 119802,
+   "series": 82,
+   "days": 1461,
+   "duplicate_series_days": 0,
+   "rows_equal_series_x_days": true,
+   "train_vs_consumption_daily_max_abs_monthly_diff": 0.0,
+   "monthly_totals_match": true,
+   "holdout_rows": 29930,
+   "forecast_rows": 29930,
+   "forecast_series": 82,
+   "forecast_first_day": "2026-01-01",
+   "forecast_last_day": "2026-12-31",
+   "forecast_duplicate_series_days": 0,
+   "forecast_days_per_series": 365,
+   "requirement_rows": 100,
+   "correction_rows_backtest": 246
+  },
+  "dataLabel": "SIMULATED"
+ }
 }
