@@ -41,7 +41,7 @@ export function KpiTile({ code, plant, spark = true }: { code: string; plant?: s
   const tone = toneFor(item.direction, s.deltaMoM);
   const dir = item.direction === 'neutral' ? 'neutral: no good/bad colour' : item.direction.replace(/_/g, ' ');
   return (
-    <Tile label={item.label} value={text} full={item.uom === 'INR' ? inrFull(s.value) : undefined}
+    <Tile label={item.label.replace(/ Inr$/i, '').replace(/ Pct$/i, ' %')} value={text} full={item.uom === 'INR' ? inrFull(s.value) : undefined}
       delta={s.deltaMoM == null ? undefined : { text: deltaText(code, item.uom, s.deltaMoM), tone, title: `Change versus ${monthLabel(s.month)} prior month; ${dir}` }}
       sub={<>vs prior month · {dir}</>} definition={item.definition} asOf={`${dateLabel(manifest.asOf)} (${monthLabel(s.month)})`}
       note={item.mixedUom ? 'mixed UoM: not comparable' : undefined}

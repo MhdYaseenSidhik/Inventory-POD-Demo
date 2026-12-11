@@ -45,7 +45,7 @@ export function Page({ title, item, blurb, children, backtest, actions }: Props)
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl">{title}</h1>
+            <h1 className="text-xl font-semibold md:text-2xl">{title}</h1>
             <p className="mt-1 max-w-3xl text-muted">{blurb}</p>
           </div>
           <div className="no-print flex gap-2">
