@@ -1,0 +1,332 @@
+{
+ "schemaVersion": 5,
+ "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+ "asOf": "2025-12-31",
+ "kpisThrough": "2025-12",
+ "dataLabel": "SIMULATED",
+ "disclaimer": "Simulated data - not connected to any live system. Assumed items marked * are for HZL to confirm.",
+ "source": "Neon neondb.public via Context Flow",
+ "backcastIncluded": false,
+ "materialScope": [
+  "ZSPR",
+  "ZSPN"
+ ],
+ "plants": [
+  "HZL_DEMO_01",
+  "HZL_DEMO_02",
+  "ALL_PLANTS"
+ ],
+ "refresh": {
+  "schedule": "Daily 06:00 IST*",
+  "lastRefresh": "2026-12-11T15:44:16.271214+00:00",
+  "nextRefresh": "2026-12-12T00:30:00+00:00",
+  "note": "Schedule is assumed* (HZL to confirm). Not scheduled by this repo until the deploy target runs scripts/refresh.sh."
+ },
+ "versionsKept": 3,
+ "checks": {
+  "stop_rule_inputs_present": true,
+  "all_plants_reconciliation": {
+   "additive_codes": 19,
+   "ratio_codes_from_totals": [
+    "NON_MOVING_SHARE_PCT",
+    "SLOW_MOVING_SHARE_PCT",
+    "OBSOLETE_SHARE_PCT",
+    "DAYS_ON_HAND",
+    "INVENTORY_TURNOVER"
+   ],
+   "failures": [],
+   "ok": true
+  },
+  "rules_vs_flags_mismatches": {
+   "movement_class": [],
+   "overstock": []
+  },
+  "consumption_daily": {
+   "from": "2022-01-01",
+   "to": "2025-12-31",
+   "days": 1461,
+   "series": 100,
+   "rows": 146100,
+   "rows_equal_series_x_days": true,
+   "duplicate_series_days": 0,
+   "grand_total_net_qty_all_uom_not_summable": null,
+   "totals_by_uom": {
+    "EA": 36748933.0,
+    "L": 1812149.0,
+    "SET": 1796699.0
+   }
+  }
+ },
+ "labels": {
+  "test_case_labels_rows": 46,
+  "labels_scoring_only": true
+ },
+ "security": "Pages and data are served only behind server authentication (server/serve.py); without credentials the server refuses to start. Not public.",
+ "files": [
+  {
+   "name": "budgets.json",
+   "rows": 1112,
+   "bytes": 269150,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "categories.json",
+   "rows": 12,
+   "bytes": 1531,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "consumption_daily.json",
+   "rows": 146100,
+   "bytes": 7658753,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "87093707-58d1-45cb-adb4-540b62a75258",
+    "assetId": "6b1c156daab5ca26541842c1"
+   }
+  },
+  {
+   "name": "dims.json",
+   "rows": 2,
+   "bytes": 3478,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "goods_receipts.json",
+   "rows": 2307,
+   "bytes": 495374,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "initiatives.json",
+   "rows": 6,
+   "bytes": 1234,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "insurance_spares.json",
+   "rows": 3,
+   "bytes": 981,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "inventory_summary.json",
+   "rows": 96,
+   "bytes": 27274,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "kpis.json",
+   "rows": 3138,
+   "bytes": 404387,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "8c0431be-d13d-4553-a07b-b29682d3ba37",
+    "assetId": "6b1c1455aab5ca26541842be"
+   }
+  },
+  {
+   "name": "lead_times.json",
+   "rows": 842,
+   "bytes": 173648,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "maintenance.json",
+   "rows": 1436,
+   "bytes": 556100,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "materials.json",
+   "rows": 100,
+   "bytes": 57493,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "obsolete_since.json",
+   "rows": 55,
+   "bytes": 14706,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "pipeline_open_po.json",
+   "rows": 58,
+   "bytes": 13646,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "plan_vs_actual.json",
+   "rows": 1351,
+   "bytes": 383799,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "projects.json",
+   "rows": 24,
+   "bytes": 4145,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "purchase_orders.json",
+   "rows": 2232,
+   "bytes": 858184,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "purchase_requisitions.json",
+   "rows": 2292,
+   "bytes": 941351,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
+    "assetId": "6b1c151faab5ca26541842c0"
+   }
+  },
+  {
+   "name": "reorder.json",
+   "rows": 58,
+   "bytes": 38405,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "rop_history.json",
+   "rows": 131,
+   "bytes": 31753,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "scoring/test_case_labels.json",
+   "rows": 46,
+   "bytes": 5537,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "seasonality.json",
+   "rows": 1440,
+   "bytes": 247510,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "shutdowns.json",
+   "rows": 20,
+   "bytes": 3184,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  },
+  {
+   "name": "warehouse_stock.json",
+   "rows": 100,
+   "bytes": 21786,
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf"
+   }
+  }
+ ],
+ "forecast": null
+}

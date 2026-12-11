@@ -1,0 +1,7 @@
+raw/
+.stage_data/
+logs/
+__pycache__/
+node_modules/
+.env
+data_versions/
