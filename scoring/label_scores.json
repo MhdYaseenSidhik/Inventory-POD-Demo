@@ -1,0 +1,48 @@
+{
+ "usage": "SCORING ONLY - results of comparing outputs with scoring/test_case_labels.json; never served from public/.",
+ "asOf": "2025-12-31",
+ "dataLabel": "SIMULATED",
+ "item4": {
+  "item": 4,
+  "expected": [
+   "HZL1000258",
+   "HZL1001544",
+   "HZL1003777",
+   "HZL1004102"
+  ],
+  "found": [
+   "HZL1000258",
+   "HZL1001544",
+   "HZL1003777",
+   "HZL1004102"
+  ],
+  "missed": [],
+  "falseAlarms": [
+   "HZL1004440"
+  ],
+  "note": "False alarms are flagged materials the label file does not list as DECLINING; they are reported, not hidden."
+ },
+ "item10": {
+  "item": 10,
+  "expected": [
+   "HZL1000305|HZL1900002",
+   "HZL1001550|HZL1900004",
+   "HZL1005263|HZL1900003",
+   "HZL1005541|HZL1900005",
+   "HZL1005876|HZL1900001"
+  ],
+  "found": [
+   "HZL1000305|HZL1900002",
+   "HZL1001550|HZL1900004",
+   "HZL1005263|HZL1900003",
+   "HZL1005541|HZL1900005",
+   "HZL1005876|HZL1900001"
+  ],
+  "missed": [],
+  "falseAlarms": [
+   "HZL1001454|HZL1003758",
+   "HZL1003483|HZL1005299",
+   "HZL1004125|HZL1005545"
+  ]
+ }
+}

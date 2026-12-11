@@ -50,3 +50,11 @@ Daily net consumption per series `series_id = materialId|plantId` (moving items)
 ## Refresh and safety
 Refresh is planned daily 06:00 IST*; `manifest.refresh` carries last and next. `scripts/build_data.py` builds into a staging folder, validates, keeps the last 3 versions in `data_versions/`, then swaps. On any failure the last good version stays in place and the failure is logged to `logs/refresh.log`. `raw/` (Context Flow sync CSVs) is **not in git**: `scripts/fetch_raw.py` downloads it again from the Context Flow assets on every refresh and stops the refresh if it cannot.
 Files contain no credentials, personal data or SQL. They are served only behind server authentication (`server/serve.py`); otherwise they are **not public**.
+
+## Insights slice B (S-4 items 4, 6, 7, 10, 11)
+All carry `dataLabel: SIMULATED`, `reason` and per-row `reason`. Scoring labels are never served: `scoring/test_case_labels.json` and `scoring/label_scores.json` live outside `public/`.
+- **future_slow_moving.json** (item 4) `rows:[{materialId,plantId,uom,materialGroup,materialType,criticality,xyzClass,currentClass,availableQty,valueInr,risk,priorRatePerDay,horizons:[{horizon,days,forecastRatePerDay,predictedIdleDays,predictedClass,goingSlowOrNon,basis}],flaggedHorizons,reason,basisType}]`, `backtest:[{horizon,days,originDate,outcomeDate,truePositive,falsePositive,falseNegative,trueNegative,precision,recall}]` (origin 2024-12-31, prior data only, outcome to 31 Dec 2025), `backtestDetail`.
+- **criticality_score.json** (item 6) `rows:[{materialId,plantId,uom,materialCriticality,equipmentCriticality,stockoutRisk,coverDays,leadTimeDays,coverToLeadTimeRatio,shutdownLinked,score,level:High|Medium|Low,scoreParts,basis,reason}]`, `weights`, `bands`.
+- **alerts.json** (item 7) `rows:[{alertType,basis:Rule|Prediction,severity,owner*,action,materialId,plantId,reason,channel}]`.
+- **duplicates.json** (item 10) `rows:[{materialIdA,descriptionA,materialIdB,descriptionB,materialGroup,uom,score,status:"Needs review",reason}]`.
+- **savings.json** (item 11) `rows:[{materialId,plantId,uom,currentQty,advisedQty,differenceQty,currentValueInr,advisedValueInr,holdingSavingPerYearInr,holdingCostIncreasePerYearInr,currentPrCount2025,advisedPrCount,prCountDifference,reason}]`, `summary`.
