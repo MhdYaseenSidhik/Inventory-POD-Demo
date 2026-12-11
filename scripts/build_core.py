@@ -91,6 +91,27 @@ def build_masters(M, out, checks):
     return dm, ic, g
 
 
+def no_stock_rows(dm, stocked, grp, asof):
+    """Materials in dim_material (in scope) with no inventory_classification row: listed as "No stock", never counted in stock lines or totals."""
+    uom = grp.set_index("material_group").base_uom
+    miss = dm[~dm.material_id.isin(stocked) & dm.material_type.isin(["ZSPR", "ZSPN"])].sort_values("material_id")
+    rows = []
+    for r in miss.itertuples():
+        pdays = pd.to_numeric(r.planned_delivery_days, errors="coerce")
+        rows.append({"materialId": r.material_id, "plantId": None, "description": r.material_description, "uom": uom[r.material_group],
+                     "materialGroup": r.material_group, "materialType": r.material_type, "criticality": r.criticality,
+                     "abcClass": r.abc_class, "xyzClass": r.xyz_class, "movementClass": "No stock", "inventoryStatus": "No stock",
+                     "availableQty": None, "valueInr": None, "daysOnHand": None, "daysSinceLastConsumption": None,
+                     "safetyStockQty": None, "reorderPointQty": None, "maxStockQty": None, "trailing12mDemandQty": None,
+                     "excessQty": None, "excessValueInr": None, "leadTimeDays": clean(float(pdays)) if pd.notna(pdays) else None,
+                     "insuranceSpare": r.insurance_spare_flag, "obsoleteSince": (r.obsolete_since_date or None) if isinstance(r.obsolete_since_date, str) else None,
+                     "stockLine": False, "reason": "No stock: the material is in the master but has no stock row in any plant; excluded from stock lines and totals."})
+    chk = {"count": len(rows), "materialIds": [x["materialId"] for x in rows],
+           "sourceClassFlag": {r.material_id: r.nm_sm_class for r in miss.itertuples()},
+           "note": "Source movement-class flag shown for information only; with no consumption or stock the idle-day rule cannot be applied."}
+    return rows, chk
+
+
 def write_core(M, out, checks):
     dm, ic, g = build_masters(M, out, checks)
     asof = ic.as_of_date.max()
@@ -99,7 +120,13 @@ def write_core(M, out, checks):
             "safetyStockQty", "reorderPointQty", "maxStockQty", "trailing12mDemandQty", "excessQty", "excessValueInr",
             "leadTimeDays", "insuranceSpare", "obsoleteSince"]
     mat = g.rename(columns={"material_id": "materialId", "plant_id": "plantId"})
-    out["materials.json"] = {"asOf": asof, "rows": records(mat, cols)}
+    # `mat` stays stock rows only: every total, summary and downstream file is built from it.
+    stock_rows = [dict(r, stockLine=True, reason=None) for r in records(mat, cols)]
+    nostock_rows, nostock_check = no_stock_rows(dm, set(mat.materialId), M["ref_material_group"], asof)
+    checks["no_stock_materials"] = nostock_check
+    out["materials.json"] = {"asOf": asof, "note": "Rows with stockLine=false are materials in the master with no stock row in any plant: status \"No stock\", "
+                             "plantId and all stock figures null; excluded from stock lines, inventory_summary and every total.",
+                             "rows": stock_rows + nostock_rows}
     sm = mat.groupby(["plantId", "uom", "materialGroup", "materialType", "criticality", "movementClass", "inventoryStatus", "abcClass"], as_index=False).agg(
         materials=("materialId", "count"), availableQty=("availableQty", "sum"), valueInr=("valueInr", "sum"),
         excessQty=("excessQty", "sum"), excessValueInr=("excessValueInr", "sum"))

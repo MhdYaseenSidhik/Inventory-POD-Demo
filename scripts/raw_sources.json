@@ -1,0 +1,10 @@
+{
+ "integrationId": "6b098812984d26076b4cfd84",
+ "note": "raw/ is git-ignored. Each refresh re-downloads these four CSVs from the Context Flow assets of the fresh Neon syncs (asset ids are replaced by the refresh when it runs new syncs).",
+ "files": {
+  "masters.csv": {"assetId": "6b1c14e2aab5ca26541842bf", "env": "RAW_URI_MASTERS"},
+  "transactions.csv": {"assetId": "6b1c151faab5ca26541842c0", "env": "RAW_URI_TRANSACTIONS"},
+  "consumption.csv": {"assetId": "6b1c156daab5ca26541842c1", "env": "RAW_URI_CONSUMPTION"},
+  "kpis.csv": {"assetId": "6b1c1455aab5ca26541842be", "env": "RAW_URI_KPIS"}
+ }
+}
