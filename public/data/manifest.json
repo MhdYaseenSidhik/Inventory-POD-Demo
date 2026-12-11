@@ -402,6 +402,146 @@
     "futureAssetId": "6b1c1ffaaab5ca26541842c3",
     "forecastAssetId": "6b1c20eed15d95afbf8a78b5"
    }
+  },
+  {
+   "name": "inventory_forecast.json",
+   "rows": 100,
+   "bytes": 70087,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "stock_flags.json",
+   "rows": 36,
+   "bytes": 16214,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "idle_value.json",
+   "rows": 12,
+   "bytes": 3124,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "pr_recommendations.json",
+   "rows": 62,
+   "bytes": 43369,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "mrp_eligibility.json",
+   "rows": 100,
+   "bytes": 28407,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "rop_review.json",
+   "rows": 100,
+   "bytes": 56546,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
+  },
+  {
+   "name": "opportunity.json",
+   "rows": 38,
+   "bytes": 10790,
+   "generatedAt": "2026-12-11T17:03:56.029236+00:00",
+   "source": {
+    "integrationId": "6b098812984d26076b4cfd84",
+    "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
+    "assetId": "6b1c14e2aab5ca26541842bf",
+    "experimentId": "6b1c1ffcd15d95afbf8a78a7",
+    "derivedFrom": [
+     "materials",
+     "forecast",
+     "forecast_holdout",
+     "pipeline_open_po",
+     "goods_receipts",
+     "consumption_daily"
+    ]
+   }
   }
  ],
  "forecast": {
@@ -475,5 +615,27 @@
    "correction_rows_backtest": 246
   },
   "dataLabel": "SIMULATED"
+ },
+ "insights": {
+  "ticket": "S-4",
+  "slice": "A",
+  "items": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   9,
+   12
+  ],
+  "files": [
+   "inventory_forecast.json",
+   "stock_flags.json",
+   "idle_value.json",
+   "pr_recommendations.json",
+   "mrp_eligibility.json",
+   "rop_review.json",
+   "opportunity.json"
+  ]
  }
 }
