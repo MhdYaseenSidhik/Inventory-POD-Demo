@@ -1,6 +1,6 @@
 {
  "schemaVersion": 5,
- "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+ "generatedAt": "2026-12-11T15:44:16.271214+00:00",
  "asOf": "2025-12-31",
  "kpisThrough": "2025-12",
  "dataLabel": "SIMULATED",
@@ -18,7 +18,7 @@
  ],
  "refresh": {
   "schedule": "Daily 06:00 IST*",
-  "lastRefresh": "2026-12-11T15:42:01.584112+00:00",
+  "lastRefresh": "2026-12-11T15:44:16.271214+00:00",
   "nextRefresh": "2026-12-12T00:30:00+00:00",
   "note": "Schedule is assumed* (HZL to confirm). Not scheduled by this repo until the deploy target runs scripts/refresh.sh."
  },
@@ -67,7 +67,7 @@
    "name": "budgets.json",
    "rows": 1112,
    "bytes": 269150,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -78,7 +78,7 @@
    "name": "categories.json",
    "rows": 12,
    "bytes": 1531,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -89,7 +89,7 @@
    "name": "consumption_daily.json",
    "rows": 146100,
    "bytes": 7658753,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "87093707-58d1-45cb-adb4-540b62a75258",
@@ -100,7 +100,7 @@
    "name": "dims.json",
    "rows": 2,
    "bytes": 3478,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -111,7 +111,7 @@
    "name": "goods_receipts.json",
    "rows": 2307,
    "bytes": 495374,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -122,7 +122,7 @@
    "name": "initiatives.json",
    "rows": 6,
    "bytes": 1234,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -133,7 +133,7 @@
    "name": "insurance_spares.json",
    "rows": 3,
    "bytes": 981,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -144,7 +144,7 @@
    "name": "inventory_summary.json",
    "rows": 96,
    "bytes": 27274,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -155,7 +155,7 @@
    "name": "kpis.json",
    "rows": 3138,
    "bytes": 404387,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "8c0431be-d13d-4553-a07b-b29682d3ba37",
@@ -166,7 +166,7 @@
    "name": "lead_times.json",
    "rows": 842,
    "bytes": 173648,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -177,7 +177,7 @@
    "name": "maintenance.json",
    "rows": 1436,
    "bytes": 556100,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -188,7 +188,7 @@
    "name": "materials.json",
    "rows": 100,
    "bytes": 57493,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -199,7 +199,7 @@
    "name": "obsolete_since.json",
    "rows": 55,
    "bytes": 14706,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -210,7 +210,7 @@
    "name": "pipeline_open_po.json",
    "rows": 58,
    "bytes": 13646,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -221,7 +221,7 @@
    "name": "plan_vs_actual.json",
    "rows": 1351,
    "bytes": 383799,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -232,7 +232,7 @@
    "name": "projects.json",
    "rows": 24,
    "bytes": 4145,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -243,7 +243,7 @@
    "name": "purchase_orders.json",
    "rows": 2232,
    "bytes": 858184,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -254,7 +254,7 @@
    "name": "purchase_requisitions.json",
    "rows": 2292,
    "bytes": 941351,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "9d6a568b-9984-4923-82d8-c14bed12c754",
@@ -265,7 +265,7 @@
    "name": "reorder.json",
    "rows": 58,
    "bytes": 38405,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -276,7 +276,7 @@
    "name": "rop_history.json",
    "rows": 131,
    "bytes": 31753,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -287,7 +287,7 @@
    "name": "scoring/test_case_labels.json",
    "rows": 46,
    "bytes": 5537,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -298,7 +298,7 @@
    "name": "seasonality.json",
    "rows": 1440,
    "bytes": 247510,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -309,7 +309,7 @@
    "name": "shutdowns.json",
    "rows": 20,
    "bytes": 3184,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
@@ -320,7 +320,7 @@
    "name": "warehouse_stock.json",
    "rows": 100,
    "bytes": 21786,
-   "generatedAt": "2026-12-11T15:42:01.584112+00:00",
+   "generatedAt": "2026-12-11T15:44:16.271214+00:00",
    "source": {
     "integrationId": "6b098812984d26076b4cfd84",
     "syncId": "49a08f1f-50b3-480f-a52b-a5f8b57619c1",
