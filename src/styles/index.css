@@ -1,0 +1,71 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: var(--font-sans); background: var(--c-bg); color: var(--c-ink); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); min-height: 100vh; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+  a { color: var(--c-accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+  ::selection { background: var(--c-accent-soft); }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  .card { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-md); box-shadow: var(--e-1); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    height: var(--h-ctl); padding: 0 var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--c-line);
+    background: var(--c-surface); color: var(--c-ink); font-weight: 500; cursor: pointer;
+    transition: background-color var(--motion-dur) var(--motion-ease), border-color var(--motion-dur) var(--motion-ease);
+  }
+  .btn:hover { background: var(--c-sunken); }
+  .btn:active { background: var(--c-line); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--c-accent); color: var(--c-accent-ink); border-color: transparent; }
+  .btn-primary:hover { background: var(--c-accent); filter: brightness(1.08); }
+  .btn-danger { color: var(--c-danger); }
+  .field {
+    height: var(--h-ctl); padding: 0 var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--c-line);
+    background: var(--c-surface); color: var(--c-ink); min-width: 0; max-width: 100%;
+    transition: border-color var(--motion-dur) var(--motion-ease);
+  }
+  select.field { appearance: none; padding-right: var(--s-8);
+    background-image: linear-gradient(45deg, transparent 50%, var(--c-faint) 50%), linear-gradient(135deg, var(--c-faint) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .field:hover { border-color: var(--c-faint); }
+  textarea.field { height: auto; padding: var(--s-2) var(--s-3); }
+  .label { font-size: var(--fs-12); line-height: var(--lh-12); color: var(--c-muted); font-weight: 500; }
+  .badge { display: inline-flex; align-items: center; gap: var(--s-1); padding: 0 var(--s-2); height: 1.375rem; border-radius: 9999px;
+    font-size: var(--fs-12); font-weight: 500; background: var(--c-sunken); color: var(--c-muted); white-space: nowrap; }
+  .badge-success { background: var(--c-success-soft); color: var(--c-success); }
+  .badge-warning { background: var(--c-warning-soft); color: var(--c-warning); }
+  .badge-danger { background: var(--c-danger-soft); color: var(--c-danger); }
+  .badge-info { background: var(--c-info-soft); color: var(--c-info); }
+  .badge-accent { background: var(--c-accent-soft); color: var(--c-accent); }
+  .skeleton { background: linear-gradient(90deg, var(--c-sunken), var(--c-line), var(--c-sunken)); background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite; border-radius: var(--r-sm); }
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; }
+  .tbl th { position: sticky; top: 0; z-index: 1; background: var(--c-sunken); text-align: left; font-size: var(--fs-12);
+    font-weight: 600; color: var(--c-muted); padding: 0; border-bottom: 1px solid var(--c-line); white-space: nowrap; }
+  .tbl th > button { min-height: var(--h-ctl); padding: 0 var(--s-3); width: 100%; justify-content: inherit; }
+  .tbl th.r > button { justify-content: flex-end; }
+  .tbl td { padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--c-line); vertical-align: top; }
+  .tbl tr:hover td { background: var(--c-sunken); }
+  .tbl .r { text-align: right; }
+}
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }

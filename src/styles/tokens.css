@@ -1,0 +1,91 @@
+/*
+  Design tokens - direction: "Stripe-dense calm" (enterprise, data-dense, one accent).
+  Every colour, size and spacing used by components is defined here. Light is default;
+  [data-theme="dark"] carries designed dark values (depth from lighter surfaces, not shadows).
+*/
+:root {
+  --font-sans: Inter, 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* type scale 12/14/16/20/24/32 */
+  --fs-12: 0.75rem;  --lh-12: 1rem;
+  --fs-14: 0.875rem; --lh-14: 1.25rem;
+  --fs-16: 1rem;     --lh-16: 1.5rem;
+  --fs-20: 1.25rem;  --lh-20: 1.75rem;
+  --fs-24: 1.5rem;   --lh-24: 2rem;
+  --fs-32: 2rem;     --lh-32: 2.5rem;
+
+  /* 4px spacing scale */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-6: 1.5rem;  --s-8: 2rem;   --s-12: 3rem;   --s-16: 4rem;
+
+  /* control heights, layout */
+  --h-ctl: 2.5rem; --h-ctl-lg: 2.5rem; /* 40px: touch target minimum */ --w-nav: 15rem; --w-page: 80rem;
+
+  /* radii (two), elevation (three), motion (one) */
+  --r-sm: 0.375rem; --r-md: 0.625rem;
+  --motion-dur: 180ms; --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* light surfaces */
+  --c-bg: #f6f7f9;
+  --c-surface: #ffffff;
+  --c-raised: #ffffff;
+  --c-sunken: #eef0f4;
+  --c-line: rgb(15 23 42 / 0.12);
+  --c-ink: #0f172a;
+  --c-muted: #475569;
+  --c-faint: #566377;
+  --c-accent: #1d4ed8;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #e6edff;
+  --c-success: #047857;  --c-success-soft: #dcf5ea;
+  --c-warning: #9a4507;  --c-warning-soft: #fdf0d5;
+  --c-danger: #b91c1c;   --c-danger-soft: #fde4e4;
+  --c-info: #0e7490;     --c-info-soft: #dbf1f7;
+  --c-shade: rgb(180 83 9 / 0.14);
+  --c-focus: #1d4ed8;
+
+  --e-1: 0 1px 2px rgb(15 23 42 / 0.06);
+  --e-2: 0 4px 12px rgb(15 23 42 / 0.08);
+  --e-3: 0 12px 32px rgb(15 23 42 / 0.14);
+
+  /* categorical series palette (distinguishable in both themes) */
+  --series-1: #2563eb; --series-2: #0d9488; --series-3: #d97706; --series-4: #9333ea;
+  --series-5: #dc2626; --series-6: #0891b2; --series-7: #65a30d; --series-8: #db2777;
+  --chart-grid: rgb(15 23 42 / 0.08);
+  --chart-axis: #64748b;
+  --chart-band: rgb(37 99 235 / 0.16);
+}
+
+[data-theme='dark'] {
+  --c-bg: #0b1220;
+  --c-surface: #111a2c;
+  --c-raised: #172238;
+  --c-sunken: #0d1526;
+  --c-line: rgb(226 232 240 / 0.14);
+  --c-ink: #e8edf6;
+  --c-muted: #a3b0c5;
+  --c-faint: #8896ad;
+  --c-accent: #7ea6ff;
+  --c-accent-ink: #0b1220;
+  --c-accent-soft: #1b2b52;
+  --c-success: #4ade9a;  --c-success-soft: #123226;
+  --c-warning: #fbbf5a;  --c-warning-soft: #3a2a0d;
+  --c-danger: #ff8a8a;   --c-danger-soft: #3d1717;
+  --c-info: #5fd4ee;     --c-info-soft: #0f2f38;
+  --c-shade: rgb(251 191 90 / 0.14);
+  --c-focus: #9db9ff;
+
+  --e-1: 0 0 0 1px rgb(226 232 240 / 0.06);
+  --e-2: 0 0 0 1px rgb(226 232 240 / 0.08);
+  --e-3: 0 0 0 1px rgb(226 232 240 / 0.12);
+
+  --series-1: #6aa0ff; --series-2: #2dd4bf; --series-3: #fbbf24; --series-4: #c084fc;
+  --series-5: #fb7185; --series-6: #22d3ee; --series-7: #a3e635; --series-8: #f472b6;
+  --chart-grid: rgb(226 232 240 / 0.10);
+  --chart-axis: #8896ad;
+  --chart-band: rgb(126 166 255 / 0.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-dur: 0ms; }
+}
